@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Form</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 8px;
+    }
+    table {
+      margin-top: 20px;
+      width: 60%;
+    }
+  </style>
+</head>
+<body>
+
+<form id="userForm" onsubmit="handleSubmit(event)">
+
+  <!-- Name -->
+  <label>Name:</label><br>
+  <input type="text" id="name"><br><br>
+
+  <!-- Age -->
+  <label>Age:</label><br>
+  <input type="number" id="age"><br><br>
+
+  <!-- Gender -->
+  <label>Gender:</label><br>
+  <input type="radio" name="gender" value="Male"> Male<br>
+  <input type="radio" name="gender" value="Female"> Female<br>
+  <input type="radio" name="gender" value="Other"> Other<br><br>
+
+  <!-- Country -->
+  <label>Country:</label><br>
+  <select id="country">
+    <option value="">--Select--</option>
+    <option>India</option>
+    <option>USA</option>
+    <option>Japan</option>
+    <option>China</option>
+  </select><br><br>
+
+  <!-- Tech Stack -->
+  <label>Technological Stack:</label><br>
+  <input type="checkbox" value="HTML"> HTML<br>
+  <input type="checkbox" value="CSS"> CSS<br>
+  <input type="checkbox" value="JS"> JavaScript<br>
+  <input type="checkbox" value="React"> React<br>
+  <input type="checkbox" value="React Native"> React Native<br><br>
+
+  <!-- Address -->
+  <label>Address:</label><br>
+  <textarea id="address" rows="4"></textarea><br><br>
+
+  <!-- Telephone -->
+  <label>Telephone:</label><br>
+  <input type="tel" id="telephone"><br><br>
+
+  <!-- Email -->
+  <label>Email:</label><br>
+  <input type="email" id="email"><br><br>
+
+  <!-- Buttons -->
+  <button type="reset">Reset</button>
+  <button type="submit">Submit</button>
+
+</form>
+
+<!-- Output -->
+<div id="output"></div>
+
+<script>
+function handleSubmit(event) {
+  event.preventDefault();
+
+  // Fetch values
+  const name = document.getElementById("name").value.trim();
+  const age = document.getElementById("age").value;
+  const country = document.getElementById("country").value;
+  const address = document.getElementById("address").value.trim();
+  const telephone = document.getElementById("telephone").value.trim();
+  const email = document.getElementById("email").value.trim();
+
+  // Gender
+  const genderEl = document.querySelector('input[name="gender"]:checked');
+
+  // Tech stack
+  const techEls = document.querySelectorAll('input[type="checkbox"]:checked');
+  const techStack = Array.from(techEls).map(el => el.value);
+
+  // Validation
+  if (!name || !age || !genderEl || !country || techStack.length === 0 || !address || !telephone || !email) {
+    alert("Please fill all the fields.");
+    return;
+  }
+
+  if (isNaN(age) || age <= 0) {
+    alert("Age must be a valid number.");
+    return;
+  }
+
+  // Display result in table
+  document.getElementById("output").innerHTML = `
+    <h3>Submitted Data</h3>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Name</td><td>${name}</td></tr>
+      <tr><td>Age</td><td>${age}</td></tr>
+      <tr><td>Gender</td><td>${genderEl.value}</td></tr>
+      <tr><td>Country</td><td>${country}</td></tr>
+      <tr><td>Tech Stack</td><td>${techStack.join(", ")}</td></tr>
+      <tr><td>Address</td><td>${address}</td></tr>
+      <tr><td>Telephone</td><td>${telephone}</td></tr>
+      <tr><td>Email</td><td>${email}</td></tr>
+    </table>
+  `;
+}
+</script>
+
+</body>
+</html>
